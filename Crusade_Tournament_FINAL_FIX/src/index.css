@@ -1,0 +1,131 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Orbitron:wght@400;700;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Rust-themed color palette */
+@layer base {
+  :root {
+    --background: 15 10 8;
+    --foreground: 240 240 240;
+    --card: 25 18 14;
+    --card-foreground: 240 240 240;
+    --popover: 25 18 14;
+    --popover-foreground: 240 240 240;
+    --muted: 60 50 45;
+    --muted-foreground: 180 170 160;
+    --accent: 200 100 50; /* Rusted orange */
+    --accent-foreground: 15 10 8;
+    --destructive: 220 50 50;
+    --destructive-foreground: 240 240 240;
+    --border: 50 40 35;
+    --input: 35 28 24;
+    --ring: 200 100 50;
+    --primary: 200 100 50; /* Rusted orange */
+    --primary-foreground: 15 10 8;
+    --secondary: 100 140 100; /* Muted green */
+    --secondary-foreground: 15 10 8;
+  }
+
+  .dark {
+    --background: 15 10 8;
+    --foreground: 240 240 240;
+    --card: 25 18 14;
+    --card-foreground: 240 240 240;
+    --popover: 25 18 14;
+    --popover-foreground: 240 240 240;
+    --muted: 60 50 45;
+    --muted-foreground: 180 170 160;
+    --accent: 200 100 50;
+    --accent-foreground: 15 10 8;
+    --destructive: 220 50 50;
+    --destructive-foreground: 240 240 240;
+    --border: 50 40 35;
+    --input: 35 28 24;
+    --ring: 200 100 50;
+    --primary: 200 100 50;
+    --primary-foreground: 15 10 8;
+    --secondary: 100 140 100;
+    --secondary-foreground: 15 10 8;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Roboto Mono", monospace;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Orbitron", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .container {
+    @apply max-w-7xl mx-auto px-4;
+  }
+
+  .flex {
+    @apply min-w-0 min-h-0;
+  }
+}
+
+/* Rust texture background */
+@layer utilities {
+  .rust-texture {
+    background-image: 
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 2px,
+        rgba(200, 100, 50, 0.03) 2px,
+        rgba(200, 100, 50, 0.03) 4px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 2px,
+        rgba(100, 140, 100, 0.02) 2px,
+        rgba(100, 140, 100, 0.02) 4px
+      );
+  }
+
+  .gritty-border {
+    @apply border border-border;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .military-text {
+    font-family: "Orbitron", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(25 18 14);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(200 100 50);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(220 120 70);
+}
